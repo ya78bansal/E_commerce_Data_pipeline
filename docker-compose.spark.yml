@@ -1,0 +1,28 @@
+
+services:
+  spark-etl:
+    image: ecommerce-spark:1.0
+
+    build:
+      context: .
+      dockerfile: docker/spark/Dockerfile
+
+    environment:
+      SPARK_LOCAL_IP: "127.0.0.1"
+
+    volumes:
+      - type: bind
+        source: ./data/raw
+        target: /app/data/raw
+        read_only: true
+
+      - type: volume
+        source: spark_processed
+        target: /root/ecommerce-data/spark_processed
+
+    command: ["--dataset", "all"]
+
+volumes:
+  spark_processed:
+    external: true
+    name: ecommerce-spark-processed
