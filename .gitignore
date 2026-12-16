@@ -1,0 +1,56 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# Raw and processed datasets
+data/raw/
+data/processed/
+data/spark_processed/
+*.parquet
+
+# Backup and temporary files
+*.bak
+*.tmp
+*.log
+
+# Airflow runtime files
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg
+airflow/airflow-webserver.pid
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Spark runtime files
+spark-warehouse/
+metastore_db/
+derby.log
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test coverage
+.coverage
+htmlcov/

@@ -1,0 +1,24 @@
+
+services:
+  object-storage:
+    image: chrislusf/seaweedfs:latest
+    container_name: ecommerce-object-storage
+    restart: unless-stopped
+
+    entrypoint: ["/usr/bin/weed"]
+    command:
+      - "mini"
+      - "-dir=/data"
+
+    ports:
+      - "127.0.0.1:8333:8333"
+
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+
+    volumes:
+      - seaweed_data:/data
+
+volumes:
+  seaweed_data:
