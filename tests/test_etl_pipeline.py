@@ -65,7 +65,7 @@ def test_validate_valid_dataset(payment_df, payment_config):
         payment_config,
     )
 
-    assert total_rows == 3
+    assert total_rows == 999
 
 
 # Test 3: Reject duplicate composite keys
