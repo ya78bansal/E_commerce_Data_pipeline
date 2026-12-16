@@ -1,0 +1,52 @@
+
+name: Ecommerce Data Platform CI
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: PySpark ETL Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    env:
+      SPARK_LOCAL_IP: "127.0.0.1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements/spark.txt
+          python -m pip install -r requirements/dev.txt
+
+      - name: Check Python syntax
+        run: |
+          python -m compileall -q ingestion spark airflow tests
+
+      - name: Run automated ETL tests
+        run: |
+          python -m pytest tests/ -v
